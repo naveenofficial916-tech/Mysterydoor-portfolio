@@ -31,6 +31,21 @@ const R=[
   ]
 },
 {
+  n:"Cloud Computing",
+  pl:"CLOUD<br>COMPUTING",
+  c:"#ea580c",
+  sub:"AWS cloud fundamentals, architecture & scalable infrastructure",
+  d:"Undergoing hands-on cloud engineering on Amazon Web Services (AWS) and completed the AWS Certified Cloud Practitioner (CLF-C02) fundamentals exam — spanning core compute, storage, VPC networking, IAM security, and cloud economics.",
+  b:["AWS Cloud Practitioner (CLF-C02) Exam","EC2, S3, Lambda & Serverless Compute","IAM Security & Shared Responsibility","VPC Networking, Route 53 & CloudFront","RDS, DynamoDB & CloudWatch Monitoring"],
+  p:[
+    ["Cloud Certification","AWS Certified Cloud Practitioner (CLF-C02)","Amazon Web Services · AWS Fundamentals Exam","Completed the AWS Certified Cloud Practitioner (CLF-C02) exam validating foundational knowledge across AWS Cloud architecture, core compute, storage, networking, IAM security & compliance, and cloud billing models.","CLF-C02 · AWS Fundamentals","assets/achievements/aws-cloud-practitioner.jpg"],
+    ["Cloud Skill","AWS Compute & Storage Services","EC2 · S3 · Lambda · EBS","Provisioning elastic virtual compute instances with Amazon EC2, building event-driven serverless functions with AWS Lambda, and managing durable object and block storage with S3 and EBS.","Elastic Cloud Infrastructure",""],
+    ["Cloud Skill","IAM Security & Cloud Governance","IAM · KMS · Shared Responsibility Model","Implementing least-privilege access control with IAM users, groups, roles, and policies while applying the AWS Shared Responsibility Model and encryption practices.","Zero-Trust Cloud Access",""],
+    ["Cloud Skill","Cloud Networking & Edge Delivery","VPC · Subnets · Route 53 · CloudFront","Designing isolated Virtual Private Clouds with public/private subnets, Internet and NAT gateways, security groups, DNS routing, and global CloudFront caching.","Resilient VPC Architecture",""],
+    ["Cloud Skill","Databases, Monitoring & Cloud FinOps","RDS · DynamoDB · CloudWatch · AWS Budgets","Working with managed relational (RDS) and NoSQL (DynamoDB) databases, tracking telemetry via CloudWatch metrics/alarms, and optimizing spend using AWS Budgets and Pricing Calculator.","Observed & Cost-Optimized",""]
+  ]
+},
+{
   n:"Projects",
   pl:"PROJECTS",
   c:"#0284c7",
@@ -49,10 +64,13 @@ const R=[
   c:"#d99b16",
   sub:"National hackathons, awards & international credentials",
   d:"Honors, national hackathon podium finishes, and certified international qualifications demonstrating engineering excellence, leadership, and continuous learning.",
-  b:["eMudhra National Hackathon 2nd Runner-Up","₹50,000 Cash Prize Winner","Goethe-Zertifikat A1 German Language","Scored 86.5/100 (Sehr Gut · Pass with Merit)","National & International Recognition"],
+  b:["eMudhra Hackathon 2nd Runner-Up (₹50,000)","AWS Certified Cloud Practitioner (CLF-C02)","Goethe-Zertifikat A1 (86.5/100 · Sehr Gut)","Typewriting English – Junior (30 WPM)","Typewriting English – Senior (45 WPM)"],
   p:[
     ["National Hackathon Podium","eMudhra Hackathon 2nd Runner-Up","National Hackathon · ₹50,000 Cash Prize · Team Innovativezzz","Secured 2nd Runner-Up at the prestigious National eMudhra Hackathon with project OptiPilot. Designed and built an intelligent autonomous system that solves critical operational hurdles. Won ₹50,000 cash prize and national recognition.","Naveenkumar · Holding National Trophy","assets/achievements/emudhra-hackathon-trophy-16x10.jpg","assets/achievements/emudhra-hackathon-trophy.jpg"],
-    ["International Certification","Goethe-Zertifikat A1: Start Deutsch 1","Goethe-Institut / Max Mueller Bhavan Chennai · 86.5/100 (Sehr Gut)","Successfully completed and certified in German Language Level A1 from Goethe-Institut with an outstanding score of 86.5/100 (Prädikat: Sehr Gut / Pass with Merit), demonstrating high multilingual and international communication proficiency.","Goethe-Institut Certified · Sehr Gut","assets/achievements/goethe-a1-german-certificate.jpg"]
+    ["Cloud Certification","AWS Certified Cloud Practitioner (CLF-C02)","Amazon Web Services · AWS Fundamentals Exam","Completed the AWS Certified Cloud Practitioner (CLF-C02) exam validating foundational knowledge across AWS Cloud architecture, core compute, storage, networking, IAM security & compliance, and cloud billing models.","CLF-C02 · AWS Fundamentals","assets/achievements/aws-cloud-practitioner.jpg"],
+    ["International Certification","Goethe-Zertifikat A1: Start Deutsch 1","Goethe-Institut / Max Mueller Bhavan Chennai · 86.5/100 (Sehr Gut)","Successfully completed and certified in German Language Level A1 from Goethe-Institut with an outstanding score of 86.5/100 (Prädikat: Sehr Gut / Pass with Merit), demonstrating high multilingual and international communication proficiency.","Goethe-Institut Certified · Sehr Gut","assets/achievements/goethe-a1-german-certificate.jpg"],
+    ["Government Technical Certification","Typewriting English – Junior Grade (30 WPM)","Govt. of Tamil Nadu · Dept. of Technical Education · August 2018","Passed the Government Technical Examinations in Commerce Subjects (Typewriting English – Junior Grade, 30 Words Per Minute) in First Class with Distinction, issued by the Board of Examinations, Tamil Nadu.","Junior Grade · 30 WPM · Distinction","assets/achievements/typewriting-junior-16x10.jpg","assets/achievements/typewriting-junior.jpg"],
+    ["Government Technical Certification","Typewriting English – Senior Grade (45 WPM)","Govt. of Tamil Nadu · Dept. of Technical Education · February 2019","Passed the Government Technical Examinations in Commerce Subjects (Typewriting English – Senior Grade, 45 Words Per Minute) in First Class with Distinction, issued by the Board of Examinations, Tamil Nadu.","Senior Grade · 45 WPM · Distinction","assets/achievements/typewriting-senior-16x10.jpg","assets/achievements/typewriting-senior.jpg"]
   ]
 }
 ];
@@ -74,16 +92,21 @@ function fill(i){
   const r=R[i];
   $("#rt").textContent=r.n;
   $("#rd").textContent=r.d;
-  $("#cards").innerHTML=r.p.map(p=>{
-    const hasImg = p[5] && p[5].startsWith("assets/");
-    const fullImg = p[6] || p[5];
-    const mediaHtml = hasImg 
-      ? `<div class="mk has-img" data-img="${fullImg}" data-title="${p[1]}"><img src="${p[5]}" alt="${p[1]}" loading="lazy"><span class="img-badge">${p[4]}</span></div>`
-      : `<div class="mk skill-mk" style="background:${p[5] || 'linear-gradient(135deg, #1b1e24 0%, #101216 100%)'}"><i></i><em><span>Skill</span><span>Verified</span></em><b>${p[4]}</b></div>`;
+
+  const featured=r.p.filter(p=>p[5]&&p[5].startsWith("assets/"));
+  const skills=r.p.filter(p=>!p[5]);
+
+  const featuredHtml=featured.map(p=>{
+    const fullImg=p[6]||p[5];
+    const mediaHtml=`<div class="mk has-img" data-img="${fullImg}" data-title="${p[1]}"><img src="${p[5]}" alt="${p[1]}" loading="lazy"><span class="img-badge">${p[4]}</span></div>`;
     return `<article class="cd"><div><span class="lb">${p[0]}</span><h3>${p[1]}</h3><div class="st">${p[2]}</div><p>${p[3]}</p></div>${mediaHtml}</article>`;
   }).join("");
 
-  $$(".cd").forEach(c=>cio.observe(c));
+  const skillsHtml=skills.length?`<div class="skills-block" style="--accent:${r.c}"><div class="skills-head"><span>Core Skills &amp; Competencies</span><small>${skills.length} capabilities</small></div><div class="skills-grid">${skills.map(p=>`<article class="sk-card"><div class="sk-top"><span class="lb">${p[0]}</span><span class="sk-pill">${p[4]}</span></div><h3>${p[1]}</h3><div class="st">${p[2]}</div><p>${p[3]}</p></article>`).join("")}</div></div>`:"";
+
+  $("#cards").innerHTML=featuredHtml+skillsHtml;
+
+  $$(".cd, .sk-card").forEach(c=>cio.observe(c));
   $$(".mk.has-img").forEach(el=>{
     el.onclick=()=>{
       openLightbox(el.dataset.img, el.dataset.title);
@@ -664,7 +687,7 @@ const _origFill=fill;
 fill=function(i){
   _origFill(i);
   setTimeout(()=>{
-    document.querySelectorAll('.cd').forEach((c,j)=>{
+    document.querySelectorAll('.cd, .sk-card').forEach((c,j)=>{
       c.style.transitionDelay=j*80+'ms';
     });
   },50);
