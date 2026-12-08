@@ -4,7 +4,7 @@ const R=[
 {
   n:"Data Analytics",
   pl:"DATA<br>ANALYST",
-  c:"#25408f",
+  c:"#10b981",
   sub:"From raw data to actionable business intelligence",
   d:"Core technical competencies across the modern data stack — specializing in automated ETL pipelines, distributed big data processing, relational querying, and executive KPI dashboarding.",
   b:["Python, SQL & PySpark data engineering","Interactive Power BI & Excel KPI dashboards","Databricks cloud workflows & Delta tables","ETL pipeline automation & data wrangling","Exploratory data analysis & statistical modeling"],
@@ -660,9 +660,9 @@ its.forEach(i=>io.observe(i));
 (function(){
   ['#doors h2','#contact h2'].forEach(sel=>{
     const el=document.querySelector(sel);if(!el)return;
-    el.innerHTML=el.innerHTML.replace(/(<[^>]+>)|(\S+)/g,(m,tag,word)=>{
+    el.innerHTML=el.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g,(m,tag,word)=>{
       if(tag)return tag;
-      return `<span class="w">${word}</span> `;
+      return `<span class="w">${word}</span>`;
     });
   });
 })();
