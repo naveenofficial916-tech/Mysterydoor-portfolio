@@ -79,10 +79,35 @@ const dr=$("#dr");let tm;
 R.forEach((r,i)=>{
   const s=document.createElement("div");
   s.className="slot"+(i?"":" act");
-  s.innerHTML=`<button class="door" aria-label="Open ${r.n}"><div class="dp"></div><div class="lf" style="--c:${r.c}"><em>${r.pl}</em><u class="hd"></u><u class="kh"></u></div></button><div class="info"><h3>${r.n}</h3><small>${r.sub}</small><ul>${r.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  s.innerHTML=`<button class="door" style="--dc:${r.c}" aria-label="Open ${r.n}"><div class="dp"></div><div class="lf" style="--c:${r.c}"><em>${r.pl}</em><u class="hd"></u><u class="kh"></u></div><span class="door-tip" aria-hidden="true">Click to enter</span></button><div class="info"><h3>${r.n}</h3><small>${r.sub}</small><ul>${r.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
   const b=s.querySelector(".door");
   b.onclick=()=>enter(i,b);
-  ["mouseenter","focusin"].forEach(ev=>s.addEventListener(ev,()=>$$(".slot").forEach(x=>x.classList.toggle("act",x===s))));
+  const activate=()=>{
+    $$(".slot").forEach(x=>x.classList.toggle("act",x===s));
+  };
+  const setHover=(on)=>{
+    s.classList.toggle("hov",on);
+    b.classList.toggle("hov",on);
+    dr.classList.toggle("has-hov",on);
+  };
+  s.addEventListener("mouseenter",activate);
+  s.addEventListener("focusin",activate);
+  b.addEventListener("pointerenter",e=>{
+    if(e.pointerType==="touch")return;
+    activate();
+    $$(".slot").forEach(x=>x.classList.toggle("hov",x===s));
+    $$(".door").forEach(d=>d.classList.toggle("hov",d===b));
+    dr.classList.add("has-hov");
+  });
+  b.addEventListener("pointerleave",e=>{
+    if(e.pointerType==="touch")return;
+    setHover(false);
+  });
+  b.addEventListener("focusin",()=>{
+    activate();
+    setHover(true);
+  });
+  b.addEventListener("focusout",()=>setHover(false));
   dr.append(s);
 });
 
@@ -157,7 +182,9 @@ function leave(){
   setTimeout(()=>{
     $("#room").classList.remove("show");
     $("#scene").classList.remove("zoom");
-    $$(".door").forEach(d=>d.classList.remove("open"));
+    $$(".door").forEach(d=>d.classList.remove("open","hov"));
+    $$(".slot").forEach(s=>s.classList.remove("hov"));
+    dr.classList.remove("has-hov");
     $$("#nv a").forEach(a=>a.classList.toggle("on",a.dataset.go=="home"&&false));
     document.body.classList.remove("lock");
     $("#doors").scrollIntoView();
